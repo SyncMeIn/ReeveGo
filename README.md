@@ -31,12 +31,12 @@ Reeve-Go 是一个面向 AI Coding Agent（Claude Code、Cursor、Codex、Devin 
 ### 1. 本机桌面模式（个人开发者）
 双击或命令行运行 `reeve-go ui`，常驻系统托盘，打开本机 Web 工作台（蓝色图标）与原生置顶审批弹窗。AI 客户端通过零主密码薄桥 `reeve-go mcp` 接入。
 
-👉 查看 [桌面端快速上手指南](docs/quickstart-desktop.md)
+👉 查看 [桌面端快速上手指南](docs/zh-CN/03-快速开始/03.1-桌面端快速上手.md)
 
 ### 2. 局域网多用户堡垒机模式（运维 / 研发团队）
 在 Linux 服务器运行 `reeve-go server`，提供 HTTPS 多角色控制台（绿色图标）、标准 Streamable HTTP `/mcp` 端点、资产组隔离、SoD 双人复核、企微/飞书/钉钉分级提醒与进程内热切换加密备份。
 
-👉 查看 [局域网堡垒机部署指南](docs/deploy-bastion.md)
+👉 查看 [局域网堡垒机部署指南](docs/zh-CN/03-快速开始/03.2-堡垒机部署指南.md)
 
 ---
 
@@ -60,29 +60,40 @@ sha256sum -c sha256sums.txt --ignore-missing
 
 ---
 
-## 内置 MCP 工具一览
+## 内置 MCP 能力概览
 
-| 工具名 | 分类 | 能力与安全护栏 |
+| 场景 | 代表工具 | 能力与安全护栏 |
 | :--- | :--- | :--- |
-| `list_servers` | 元工具 | 仅返回已授权服务器的别名、生效策略与标签（**绝不返回 IP/用户名/凭据**） |
-| `system_info` | 只读 | 采集目标机 OS、内核、CPU、内存与运行时长 |
-| `disk_usage` | 只读 | 查看磁盘挂载与空间占用（`df -h`） |
-| `tail_log` | 只读 | 读取日志尾部（最多 500 行，敏感路径拦截 + 自动脱敏） |
-| `sftp_read` | 只读 | 受控读取文本/配置文件（上限 256KB，敏感路径拦截 + 自动脱敏） |
-| `sftp_write` | 改动型 | 受控写入文件（上限 128KB，走审批策略 + SHA-256 审计） |
-| `ssh_exec` | 改动型 | 受控执行 Shell 命令（91 条黑名单 + 五档策略 + 审批 + 脱敏 + 审计链） |
+| 主机清单与诊断 | `list_servers`、`system_info`、`disk_usage`、`tail_log` | 按调用身份列出授权主机并查询系统与日志信息；敏感输出受控并脱敏 |
+| SSH 命令 | `ssh_exec` | 每次执行经过策略、危险规则、审批和审计链 |
+| 异步长任务 | `ssh_exec_async`、`ssh_job_list`、`ssh_job_poll`、`ssh_job_cancel` | 启动长任务、查看状态与增量输出、取消在途任务 |
+| 文件操作 | `sftp_read`、`sftp_write`、`sftp_upload`、`sftp_upload_prepare` | 受控读取、写入和大文件上传；上传内容校验并使用一次性票据保护 |
+| 监控与待办 | `get_host_monitor`、`list_ops_findings`、`get_ops_finding`、`triage_ops_finding` | 查询主机指标和自动巡检线索；MCP 可补充分析，但不能静默关闭告警 |
+| 知识与自动化 | `recall_experience`、`evaluate_skills`、`runbook_dry_run`、`run_runbook` | 检索经审核的经验和技能、预演或执行参数化剧本；执行仍受策略、审批和审计约束 |
+
+完整能力目录、内置 AI 助手、Web 终端、堡垒机治理、金库与备份等功能，以及规划中项目的状态边界，见[产品功能特性总览](docs/zh-CN/02-项目设计/02.3-产品功能特性总览.md)。
 
 ---
 
 ## 文档导航
 
-- [桌面端快速上手与 AI 客户端接入](docs/quickstart-desktop.md)
-- [局域网多用户堡垒机部署指南](docs/deploy-bastion.md)
-- [临时 sudo 审批与托管免密 sudo 指南](docs/sudo-guide.md)
-- [全加密备份与进程内热切换恢复](docs/backup-restore.md)
-- [安全架构白皮书](docs/security-whitepaper.md)
-- [常见问题与排障（FAQ）](docs/faq.md)
+- [文档目录与多语言约定](docs/文档目录与多语言约定.md)
+- **02 项目设计**
+  - [02.1 仓库与文档目录结构](docs/zh-CN/02-项目设计/02.1-仓库与文档目录结构.md)
+  - [02.2 产品功能模块关系](docs/zh-CN/02-项目设计/02.2-产品功能模块关系.md)
+  - [02.3 产品功能特性总览](docs/zh-CN/02-项目设计/02.3-产品功能特性总览.md)
+- **03 快速开始**
+  - [03.1 桌面端快速上手与 AI 客户端接入](docs/zh-CN/03-快速开始/03.1-桌面端快速上手.md)
+  - [03.2 局域网多用户堡垒机部署](docs/zh-CN/03-快速开始/03.2-堡垒机部署指南.md)
+- **04 运维功能**
+  - [04.1 临时 sudo 审批与托管免密 sudo](docs/zh-CN/04-运维功能/04.1-临时提权审批指南.md)
+  - [04.2 全加密备份与进程内热切换恢复](docs/zh-CN/04-运维功能/04.2-备份与恢复指南.md)
+  - [04.3 服务凭据与 SSH 密钥库（规划中）](docs/zh-CN/04-运维功能/04.3-服务凭据与密钥库路线图.md)
+- **05 安全**
+  - [05.1 安全架构白皮书](docs/zh-CN/05-安全/05.1-安全架构白皮书.md)
 - [安全漏洞披露与校验说明](SECURITY.md)
+- **06 参考**
+  - [06.1 常见问题与排障（FAQ）](docs/zh-CN/06-参考/06.1-常见问题与排障.md)
 
 
 ---
