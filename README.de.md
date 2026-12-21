@@ -31,12 +31,12 @@ Reeve-Go ist eine **abhängigkeitsfreie, einzelne Binärdatei als KI-Operations-
 ### 1. Desktop-Modus (Einzelentwickler)
 Starten Sie `reeve-go ui` über die Kommandozeile oder die ausführbare Datei. Reeve-Go bleibt im Infobereich aktiv und öffnet einen lokalen Web-Arbeitsbereich (blaues Symbol) mit einem nativen, stets im Vordergrund angezeigten Freigabedialog. KI-Clients verbinden sich über die Bridge `reeve-go mcp`, ohne dass das Master-Passwort weitergegeben wird.
 
-Siehe [Desktop-Schnellstart](docs/de/03-快速开始/03.1-Desktop-Schnellstart.md).
+Siehe [Desktop-Schnellstart](docs/de/03-Schnellstart/03.1-Desktop-Schnellstart.md).
 
 ### 2. LAN-Bastion-Modus (Betriebs- und Entwicklungsteams)
 Führen Sie `reeve-go server` unter Linux aus, um eine HTTPS-Konsole mit mehreren Rollen, den standardmäßigen Streamable-HTTP-Endpunkt `/mcp`, Asset-Gruppen-Isolierung, SoD-Vier-Augen-Prüfung, WeCom-/Feishu-/DingTalk-Benachrichtigungen und prozessinterne verschlüsselte Backup-Wiederherstellung bereitzustellen.
 
-Siehe [Bastion-Deployment-Leitfaden](docs/de/03-快速开始/03.2-Mehrbenutzer-LAN-Bastion-Deployment.md).
+Siehe [Bastion-Deployment-Leitfaden](docs/de/03-Schnellstart/03.2-Mehrbenutzer-LAN-Bastion-Deployment.md).
 
 ---
 
@@ -71,7 +71,7 @@ sha256sum -c sha256sums.txt --ignore-missing
 | Überwachung und Befunde | `get_host_monitor`, `list_ops_findings`, `get_ops_finding`, `triage_ops_finding` | Liest Host-Metriken und Prüfbefunde; MCP kann Analysen ergänzen, aber Warnungen nicht stillschweigend schließen |
 | Wissen und Automatisierung | `recall_experience`, `evaluate_skills`, `runbook_dry_run`, `run_runbook` | Ruft geprüfte Erfahrungen und Skills ab und zeigt parametrisierte Runbooks vor der Ausführung an; Ausführungen bleiben Richtlinien, Freigaben und Audits unterworfen |
 
-Den vollständigen Funktionskatalog einschließlich integriertem KI-Assistenten, Web-Terminal, Bastion-Governance, Tresor, Backups und Grenzen geplanter Funktionen finden Sie im [Funktionskatalog 02.3](docs/de/02-项目设计/02.3-Produktfunktionskatalog.md).
+Den vollständigen Funktionskatalog einschließlich integriertem KI-Assistenten, Web-Terminal, Bastion-Governance, Tresor, Backups und Grenzen geplanter Funktionen finden Sie im [Funktionskatalog 02.3](docs/de/02-Projektdesign/02.3-Produktfunktionskatalog.md).
 
 ---
 
@@ -79,21 +79,21 @@ Den vollständigen Funktionskatalog einschließlich integriertem KI-Assistenten,
 
 - [Dokumentstruktur und Lokalisierung](docs/de/Dokumentationsstruktur-und-Lokalisierung.md)
 - **02 Projektdesign**
-  - [02.1 Repository- und Dokumentstruktur](docs/de/02-项目设计/02.1-Repository-und-Dokumentationsstruktur.md)
-  - [02.2 Beziehungen der Produktfunktionen](docs/de/02-项目设计/02.2-Beziehungen-der-Produktfunktionen.md)
-  - [02.3 Produktfunktionskatalog](docs/de/02-项目设计/02.3-Produktfunktionskatalog.md)
+  - [02.1 Repository- und Dokumentstruktur](docs/de/02-Projektdesign/02.1-Repository-und-Dokumentationsstruktur.md)
+  - [02.2 Beziehungen der Produktfunktionen](docs/de/02-Projektdesign/02.2-Beziehungen-der-Produktfunktionen.md)
+  - [02.3 Produktfunktionskatalog](docs/de/02-Projektdesign/02.3-Produktfunktionskatalog.md)
 - **03 Schnellstart**
-  - [03.1 Desktop-Schnellstart und KI-Client-Einrichtung](docs/de/03-快速开始/03.1-Desktop-Schnellstart.md)
-  - [03.2 Deployment einer Mehrbenutzer-LAN-Bastion](docs/de/03-快速开始/03.2-Mehrbenutzer-LAN-Bastion-Deployment.md)
+  - [03.1 Desktop-Schnellstart und KI-Client-Einrichtung](docs/de/03-Schnellstart/03.1-Desktop-Schnellstart.md)
+  - [03.2 Deployment einer Mehrbenutzer-LAN-Bastion](docs/de/03-Schnellstart/03.2-Mehrbenutzer-LAN-Bastion-Deployment.md)
 - **04 Betrieb**
-  - [04.1 Temporäre Rechtefreigabe und sudo-Verwaltung](docs/de/04-运维功能/04.1-Temporäre-Rechtefreigabe-und-sudo-Verwaltung.md)
-  - [04.2 Verschlüsselte Sicherung und Wiederherstellung](docs/de/04-运维功能/04.2-Verschlüsseltes-Backup-und-Wiederherstellung.md)
-  - [04.3 Dienstzugänge und SSH-Schlüsseltresor (geplant)](docs/de/04-运维功能/04.3-Dienstzugänge-und-SSH-Schlüsseltresor-Roadmap.md)
+  - [04.1 Temporäre Rechtefreigabe und sudo-Verwaltung](docs/de/04-Betrieb/04.1-Temporäre-Rechtefreigabe-und-sudo-Verwaltung.md)
+  - [04.2 Verschlüsselte Sicherung und Wiederherstellung](docs/de/04-Betrieb/04.2-Verschlüsseltes-Backup-und-Wiederherstellung.md)
+  - [04.3 Dienstzugänge und SSH-Schlüsseltresor (geplant)](docs/de/04-Betrieb/04.3-Dienstzugänge-und-SSH-Schlüsseltresor-Roadmap.md)
 - **05 Sicherheit**
-  - [05.1 Sicherheitsarchitektur](docs/de/05-安全/05.1-Sicherheitsarchitektur.md)
-  - [05.2 Sicherheitslücken melden und Downloads prüfen](docs/de/05-安全/05.2-Sicherheitsrichtlinie-und-Schwachstellenmeldung.md)
+  - [05.1 Sicherheitsarchitektur](docs/de/05-Sicherheit/05.1-Sicherheitsarchitektur.md)
+  - [05.2 Sicherheitslücken melden und Downloads prüfen](docs/de/05-Sicherheit/05.2-Sicherheitsrichtlinie-und-Schwachstellenmeldung.md)
 - **06 Referenz**
-  - [06.1 FAQ und Fehlerbehebung](docs/de/06-参考/06.1-FAQ-und-Fehlerbehebung.md)
+  - [06.1 FAQ und Fehlerbehebung](docs/de/06-Referenz/06.1-FAQ-und-Fehlerbehebung.md)
 
 ## Screenshots
 
@@ -117,4 +117,4 @@ Das Projekt wurde unter anderem von Ideen des [reeve-Tools](https://reeve.ruoyi.
 
 ## Feedback
 
-Fragen und Funktionswünsche können Sie als [Issue](https://github.com/SyncMeIn/ReeveGo/issues) einreichen. Sicherheitslücken melden Sie bitte vertraulich gemäß der [Sicherheitsrichtlinie](docs/de/05-安全/05.2-Sicherheitsrichtlinie-und-Schwachstellenmeldung.md).
+Fragen und Funktionswünsche können Sie als [Issue](https://github.com/SyncMeIn/ReeveGo/issues) einreichen. Sicherheitslücken melden Sie bitte vertraulich gemäß der [Sicherheitsrichtlinie](docs/de/05-Sicherheit/05.2-Sicherheitsrichtlinie-und-Schwachstellenmeldung.md).

@@ -2,7 +2,7 @@
 
 **Languages:** [简体中文](../../README.md) | English | [日本語](../../README.ja.md) | [Français](../../README.fr.md) | [Deutsch](../../README.de.md)
 
-This page explains the reading order, chapter numbering, and multilingual layout. The root `README.en.md` is the English overview (chapter 01). All locales share chapter numbers and Chinese chapter-directory names; Markdown filenames use the translated language.
+This page explains the reading order, chapter numbering, and multilingual layout. The root `README.en.md` is the English overview (chapter 01). All locales preserve the same chapter numbers; chapter-directory names and Markdown filenames use the target language.
 
 ## Reading order
 
@@ -21,7 +21,7 @@ Start with chapter 01. Choose chapter 03 for setup; read chapter 02 to understan
 
 ## Language directories
 
-The source language uses `zh-CN`; translations use their language codes (`en`, `ja`, `fr`, `de`). Each locale mirrors the same Chinese chapter folders, while filenames use the target language so that matching chapter numbers can be compared directly.
+The source language uses `zh-CN`; translations use their language codes (`en`, `ja`, `fr`, `de`). Each locale translates chapter-directory and file names while preserving chapter numbers for direct comparison.
 
 ```text
 README.md                         # Chinese overview
@@ -38,13 +38,13 @@ docs/
 └── de/
 ```
 
-The root `SECURITY.md` remains the English policy entry point required by GitHub. Translated policies are maintained in each locale's `05-安全/` directory.
+The root `SECURITY.md` remains the English policy entry point required by GitHub. Translated policies are maintained in each locale's `05-Security/` directory.
 
 ## Numbering and translation rules
 
-- Top-level chapters use two-digit numbers and Chinese topic names, such as `02-项目设计` and `03-快速开始`.
+- Top-level chapters use two-digit numbers followed by topic names in the target language, such as `02-Project-Design` and `03-Getting-Started`.
 - Subchapters inherit the chapter prefix, such as `02.1-Repository-and-Documentation-Structure.md`.
-- Keep chapter numbers and Chinese chapter-directory names identical across locales. Name Markdown files with the chapter number and a topic in the target language.
+- Keep chapter numbers identical across locales. Translate both chapter-directory names and Markdown filenames.
 - Keep conventional root filenames such as `README.md`, `SECURITY.md`, and `CHANGELOG.md`.
 - Update the root README, this index, and relative links whenever pages are added, split, or moved.
 - Preserve commands, configuration keys, MCP tool names, policy enum values, and code samples. Security guarantees and planned/not-yet-released labels must match the Chinese source.

@@ -1,6 +1,6 @@
 # Security Policy
 
-**Languages:** [简体中文](docs/zh-CN/05-安全/05.2-安全漏洞报告.md) | English | [日本語](docs/ja/05-安全/05.2-脆弱性報告とダウンロード検証.md) | [Français](docs/fr/05-安全/05.2-Signalement-de-vulnerabilite-et-verification-des-telechargements.md) | [Deutsch](docs/de/05-安全/05.2-Sicherheitsrichtlinie-und-Schwachstellenmeldung.md)
+**Languages:** [简体中文](docs/zh-CN/05-安全/05.2-安全漏洞报告.md) | English | [日本語](docs/ja/05-セキュリティ/05.2-脆弱性報告とダウンロード検証.md) | [Français](docs/fr/05-Securite/05.2-Signalement-de-vulnerabilite-et-verification-des-telechargements.md) | [Deutsch](docs/de/05-Sicherheit/05.2-Sicherheitsrichtlinie-und-Schwachstellenmeldung.md)
 
 Reeve-Go is a high-sensitivity AI operations security control plane. We take binary distribution integrity and vulnerability response seriously.
 

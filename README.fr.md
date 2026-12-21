@@ -31,12 +31,12 @@ Reeve-Go est un **plan de contrôle des opérations par IA et bastion LAN, sans 
 ### 1. Mode bureau (développeurs individuels)
 Lancez `reeve-go ui` en ligne de commande ou démarrez l’exécutable. Il reste dans la zone de notification et ouvre un espace Web local (icône bleue) avec une fenêtre native d’approbation au premier plan. Les clients IA se connectent via le pont sans mot de passe maître `reeve-go mcp`.
 
-Consultez le [guide de démarrage rapide du bureau](docs/fr/03-快速开始/03.1-Demarrage-rapide-du-bureau.md).
+Consultez le [guide de démarrage rapide du bureau](docs/fr/03-Demarrage-rapide/03.1-Demarrage-rapide-du-bureau.md).
 
 ### 2. Mode bastion LAN (équipes de développement et d’exploitation)
 Exécutez `reeve-go server` sous Linux pour fournir une console HTTPS multi-rôles, le point de terminaison Streamable HTTP standard `/mcp`, l’isolation des groupes d’actifs, la revue SoD à deux personnes, les notifications WeCom/Feishu/DingTalk et la restauration chiffrée à chaud dans le processus.
 
-Consultez le [guide de déploiement du bastion](docs/fr/03-快速开始/03.2-Deploiement-du-bastion-LAN.md).
+Consultez le [guide de déploiement du bastion](docs/fr/03-Demarrage-rapide/03.2-Deploiement-du-bastion-LAN.md).
 
 ---
 
@@ -71,7 +71,7 @@ sha256sum -c sha256sums.txt --ignore-missing
 | Surveillance et constats | `get_host_monitor`, `list_ops_findings`, `get_ops_finding`, `triage_ops_finding` | Consulte les métriques et les constats d’inspection ; MCP peut compléter l’analyse, mais ne peut pas fermer silencieusement une alerte |
 | Connaissances et automatisation | `recall_experience`, `evaluate_skills`, `runbook_dry_run`, `run_runbook` | Récupère les expériences et compétences validées, prévisualise ou exécute des Runbooks paramétrés ; l’exécution reste soumise aux stratégies, approbations et audits |
 
-Pour le catalogue complet — assistant IA intégré, terminal Web, gouvernance du bastion, coffre, sauvegardes et limites des fonctions planifiées — consultez le [catalogue des fonctionnalités 02.3](docs/fr/02-项目设计/02.3-Catalogue-des-fonctionnalites.md).
+Pour le catalogue complet — assistant IA intégré, terminal Web, gouvernance du bastion, coffre, sauvegardes et limites des fonctions planifiées — consultez le [catalogue des fonctionnalités 02.3](docs/fr/02-Conception-du-projet/02.3-Catalogue-des-fonctionnalites.md).
 
 ---
 
@@ -79,21 +79,21 @@ Pour le catalogue complet — assistant IA intégré, terminal Web, gouvernance 
 
 - [Structure documentaire et localisation](docs/fr/Structure-documentaire-et-localisation.md)
 - **02 Conception du projet**
-  - [02.1 Structure du dépôt et de la documentation](docs/fr/02-项目设计/02.1-Structure-du-depot-et-de-la-documentation.md)
-  - [02.2 Relations entre les fonctionnalités](docs/fr/02-项目设计/02.2-Relations-entre-les-fonctionnalites.md)
-  - [02.3 Catalogue des fonctionnalités](docs/fr/02-项目设计/02.3-Catalogue-des-fonctionnalites.md)
+  - [02.1 Structure du dépôt et de la documentation](docs/fr/02-Conception-du-projet/02.1-Structure-du-depot-et-de-la-documentation.md)
+  - [02.2 Relations entre les fonctionnalités](docs/fr/02-Conception-du-projet/02.2-Relations-entre-les-fonctionnalites.md)
+  - [02.3 Catalogue des fonctionnalités](docs/fr/02-Conception-du-projet/02.3-Catalogue-des-fonctionnalites.md)
 - **03 Démarrage**
-  - [03.1 Démarrage rapide du bureau et connexion du client IA](docs/fr/03-快速开始/03.1-Demarrage-rapide-du-bureau.md)
-  - [03.2 Déploiement du bastion LAN multi-utilisateur](docs/fr/03-快速开始/03.2-Deploiement-du-bastion-LAN.md)
+  - [03.1 Démarrage rapide du bureau et connexion du client IA](docs/fr/03-Demarrage-rapide/03.1-Demarrage-rapide-du-bureau.md)
+  - [03.2 Déploiement du bastion LAN multi-utilisateur](docs/fr/03-Demarrage-rapide/03.2-Deploiement-du-bastion-LAN.md)
 - **04 Exploitation**
-  - [04.1 Approbation temporaire des privilèges et gestion de sudo](docs/fr/04-运维功能/04.1-Approbation-temporaire-des-privileges-et-sudo.md)
-  - [04.2 Sauvegarde chiffrée et restauration](docs/fr/04-运维功能/04.2-Sauvegarde-chiffree-et-restauration.md)
-  - [04.3 Identifiants de service et coffre de clés SSH (planifié)](docs/fr/04-运维功能/04.3-Identifiants-de-service-et-coffre-SSH.md)
+  - [04.1 Approbation temporaire des privilèges et gestion de sudo](docs/fr/04-Exploitation/04.1-Approbation-temporaire-des-privileges-et-sudo.md)
+  - [04.2 Sauvegarde chiffrée et restauration](docs/fr/04-Exploitation/04.2-Sauvegarde-chiffree-et-restauration.md)
+  - [04.3 Identifiants de service et coffre de clés SSH (planifié)](docs/fr/04-Exploitation/04.3-Identifiants-de-service-et-coffre-SSH.md)
 - **05 Sécurité**
-  - [05.1 Architecture de sécurité](docs/fr/05-安全/05.1-Architecture-de-securite.md)
-  - [05.2 Signalement des vulnérabilités et vérification des téléchargements](docs/fr/05-安全/05.2-Signalement-de-vulnerabilite-et-verification-des-telechargements.md)
+  - [05.1 Architecture de sécurité](docs/fr/05-Securite/05.1-Architecture-de-securite.md)
+  - [05.2 Signalement des vulnérabilités et vérification des téléchargements](docs/fr/05-Securite/05.2-Signalement-de-vulnerabilite-et-verification-des-telechargements.md)
 - **06 Référence**
-  - [06.1 FAQ et dépannage](docs/fr/06-参考/06.1-FAQ-et-depannage.md)
+  - [06.1 FAQ et dépannage](docs/fr/06-Reference/06.1-FAQ-et-depannage.md)
 
 ## Captures d’écran
 
@@ -117,4 +117,4 @@ Le projet s’inspire notamment de certaines idées de l’[outil reeve](https:/
 
 ## Retours
 
-Pour toute question ou demande de fonctionnalité, ouvrez une [Issue](https://github.com/SyncMeIn/ReeveGo/issues). Signalez les vulnérabilités en privé selon la [politique de sécurité](docs/fr/05-安全/05.2-Signalement-de-vulnerabilite-et-verification-des-telechargements.md).
+Pour toute question ou demande de fonctionnalité, ouvrez une [Issue](https://github.com/SyncMeIn/ReeveGo/issues). Signalez les vulnérabilités en privé selon la [politique de sécurité](docs/fr/05-Securite/05.2-Signalement-de-vulnerabilite-et-verification-des-telechargements.md).

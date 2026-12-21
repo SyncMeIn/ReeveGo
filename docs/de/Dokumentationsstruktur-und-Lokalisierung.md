@@ -2,7 +2,7 @@
 
 **Sprachen:** [简体中文](../../README.md) | [English](../../README.en.md) | [日本語](../../README.ja.md) | [Français](../../README.fr.md) | Deutsch
 
-Diese Seite beschreibt Lesereihenfolge, Kapitelnummerierung und mehrsprachige Ablage. Die Datei `README.de.md` im Stammverzeichnis ist die deutsche Übersicht (Kapitel 01). Alle Sprachen verwenden dieselben Kapitelnummern und chinesischen Kapitelverzeichnisse; Markdown-Dateinamen werden in der jeweiligen Zielsprache geführt.
+Diese Seite beschreibt Lesereihenfolge, Kapitelnummerierung und mehrsprachige Ablage. Die Datei `README.de.md` im Stammverzeichnis ist die deutsche Übersicht (Kapitel 01). Alle Sprachen behalten dieselben Kapitelnummern bei; Kapitelverzeichnisse und Markdown-Dateinamen werden in die jeweilige Zielsprache übersetzt.
 
 ## Lesereihenfolge
 
@@ -21,7 +21,7 @@ Beginnen Sie mit Kapitel 01. Kapitel 03 beschreibt die Einrichtung, Kapitel 02 d
 
 ## Sprachverzeichnisse
 
-Die chinesische Quelle verwendet `zh-CN`; Übersetzungen verwenden `en`, `ja`, `fr` und `de`. Jede Sprache übernimmt dieselben chinesischen Kapitelverzeichnisse; Dateinamen werden übersetzt, damit Kapitel über die Nummer direkt vergleichbar bleiben.
+Die chinesische Quelle verwendet `zh-CN`; Übersetzungen verwenden `en`, `ja`, `fr` und `de`. Jede Sprache übersetzt Verzeichnis- und Dateinamen; die Kapitelnummern ermöglichen den direkten Vergleich.
 
 ```text
 README.md                         # Chinesischer Überblick
@@ -36,13 +36,13 @@ docs/
 └── de/
 ```
 
-Die Datei `SECURITY.md` im Stammverzeichnis bleibt der englische GitHub-Sicherheitseinstieg. Übersetzte Richtlinien liegen im jeweiligen Sprachverzeichnis unter `05-安全/`.
+Die Datei `SECURITY.md` im Stammverzeichnis bleibt der englische GitHub-Sicherheitseinstieg. Übersetzte Richtlinien liegen im jeweiligen Sprachverzeichnis unter `05-Sicherheit/`.
 
 ## Nummerierungs- und Übersetzungsregeln
 
-- Hauptkapitel verwenden zweistellige Nummern und chinesische Themennamen, zum Beispiel `02-项目设计` und `03-快速开始`.
+- Hauptkapitel verwenden zweistellige Nummern und Themennamen in der Zielsprache, zum Beispiel `02-Projektdesign` und `03-Schnellstart`.
 - Unterkapitel übernehmen die Kapitelnummer, etwa `02.1-Repository-und-Dokumentationsstruktur.md`.
-- Kapitelnummern und chinesische Kapitelverzeichnisse bleiben in allen Sprachen gleich; Markdown-Dateinamen verwenden die jeweilige Zielsprache.
+- Kapitelnummern bleiben in allen Sprachen gleich; Verzeichnis- und Markdown-Dateinamen werden in die jeweilige Zielsprache übersetzt.
 - Konventionelle Namen im Stammverzeichnis wie `README.md`, `SECURITY.md` und `CHANGELOG.md` bleiben unverändert.
 - Nach Hinzufügen, Aufteilen oder Verschieben von Dokumenten müssen README im Stammverzeichnis, dieser Index und relative Links aktualisiert werden.
 - Befehle, Konfigurationsschlüssel, MCP-Toolnamen, Policy-Enums und Codebeispiele bleiben unverändert. Sicherheitszusagen und Kennzeichnungen „geplant/nicht veröffentlicht“ müssen der chinesischen Quelle entsprechen.

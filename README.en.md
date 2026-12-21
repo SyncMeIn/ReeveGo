@@ -31,12 +31,12 @@ Reeve-Go is a **zero-dependency, single-binary AI operations control plane and L
 ### 1. Desktop mode (individual developers)
 Run `reeve-go ui` from the command line or launch the executable. It stays in the system tray and opens a local web workspace (blue icon) with a native always-on-top approval dialog. AI clients connect through the zero-master-password bridge, `reeve-go mcp`.
 
-See the [desktop quickstart](docs/en/03-快速开始/03.1-Desktop-Quickstart.md).
+See the [desktop quickstart](docs/en/03-Getting-Started/03.1-Desktop-Quickstart.md).
 
 ### 2. LAN bastion mode (operations and development teams)
 Run `reeve-go server` on Linux to provide an HTTPS multi-role console, the standard Streamable HTTP `/mcp` endpoint, asset-group isolation, two-person SoD review, WeCom/Feishu/DingTalk notifications, and in-process encrypted backup recovery.
 
-See the [bastion deployment guide](docs/en/03-快速开始/03.2-Multi-User-LAN-Bastion-Deployment.md).
+See the [bastion deployment guide](docs/en/03-Getting-Started/03.2-Multi-User-LAN-Bastion-Deployment.md).
 
 ---
 
@@ -71,7 +71,7 @@ sha256sum -c sha256sums.txt --ignore-missing
 | Monitoring and findings | `get_host_monitor`, `list_ops_findings`, `get_ops_finding`, `triage_ops_finding` | Reads host metrics and inspection findings; MCP may add analysis but cannot silently close alerts |
 | Knowledge and automation | `recall_experience`, `evaluate_skills`, `runbook_dry_run`, `run_runbook` | Retrieves reviewed experience and skills, previews or runs parameterized runbooks; execution remains policy-, approval-, and audit-controlled |
 
-For the complete feature catalog—including the built-in AI assistant, web terminal, bastion governance, vault, backups, and planned-feature boundaries—see [02.3 Product Features](docs/en/02-项目设计/02.3-Product-Feature-Catalog.md).
+For the complete feature catalog—including the built-in AI assistant, web terminal, bastion governance, vault, backups, and planned-feature boundaries—see [02.3 Product Features](docs/en/02-Project-Design/02.3-Product-Feature-Catalog.md).
 
 ---
 
@@ -79,21 +79,21 @@ For the complete feature catalog—including the built-in AI assistant, web term
 
 - [Documentation structure and localization](docs/en/Documentation-Structure-and-Localization.md)
 - **02 Project design**
-  - [02.1 Repository and documentation structure](docs/en/02-项目设计/02.1-Repository-and-Documentation-Structure.md)
-  - [02.2 Product feature relationships](docs/en/02-项目设计/02.2-Product-Feature-Relationships.md)
-  - [02.3 Product feature catalog](docs/en/02-项目设计/02.3-Product-Feature-Catalog.md)
+  - [02.1 Repository and documentation structure](docs/en/02-Project-Design/02.1-Repository-and-Documentation-Structure.md)
+  - [02.2 Product feature relationships](docs/en/02-Project-Design/02.2-Product-Feature-Relationships.md)
+  - [02.3 Product feature catalog](docs/en/02-Project-Design/02.3-Product-Feature-Catalog.md)
 - **03 Getting started**
-  - [03.1 Desktop quickstart and AI client setup](docs/en/03-快速开始/03.1-Desktop-Quickstart.md)
-  - [03.2 Multi-user LAN bastion deployment](docs/en/03-快速开始/03.2-Multi-User-LAN-Bastion-Deployment.md)
+  - [03.1 Desktop quickstart and AI client setup](docs/en/03-Getting-Started/03.1-Desktop-Quickstart.md)
+  - [03.2 Multi-user LAN bastion deployment](docs/en/03-Getting-Started/03.2-Multi-User-LAN-Bastion-Deployment.md)
 - **04 Operations**
-  - [04.1 Temporary privilege approval and managed sudo](docs/en/04-运维功能/04.1-Temporary-Privilege-Approval-and-Managed-sudo.md)
-  - [04.2 Encrypted backup and in-process restore](docs/en/04-运维功能/04.2-Encrypted-Backup-and-In-Process-Restore.md)
-  - [04.3 Service credentials and SSH key vault (planned)](docs/en/04-运维功能/04.3-Service-Credentials-and-SSH-Key-Vault-Roadmap.md)
+  - [04.1 Temporary privilege approval and managed sudo](docs/en/04-Operations/04.1-Temporary-Privilege-Approval-and-Managed-sudo.md)
+  - [04.2 Encrypted backup and in-process restore](docs/en/04-Operations/04.2-Encrypted-Backup-and-In-Process-Restore.md)
+  - [04.3 Service credentials and SSH key vault (planned)](docs/en/04-Operations/04.3-Service-Credentials-and-SSH-Key-Vault-Roadmap.md)
 - **05 Security**
-  - [05.1 Security architecture](docs/en/05-安全/05.1-Security-Architecture.md)
-  - [05.2 Vulnerability reporting and download verification](docs/en/05-安全/05.2-Security-Policy-and-Vulnerability-Reporting.md)
+  - [05.1 Security architecture](docs/en/05-Security/05.1-Security-Architecture.md)
+  - [05.2 Vulnerability reporting and download verification](docs/en/05-Security/05.2-Security-Policy-and-Vulnerability-Reporting.md)
 - **06 Reference**
-  - [06.1 FAQ and troubleshooting](docs/en/06-参考/06.1-FAQ-and-Troubleshooting.md)
+  - [06.1 FAQ and troubleshooting](docs/en/06-Reference/06.1-FAQ-and-Troubleshooting.md)
 
 ---
 
@@ -119,4 +119,4 @@ The project was inspired in part by ideas from the [reeve tool](https://reeve.ru
 
 ## Feedback
 
-For questions or feature requests, open an [Issue](https://github.com/SyncMeIn/ReeveGo/issues). Please report security vulnerabilities privately as described in the [Security Policy](docs/en/05-安全/05.2-Security-Policy-and-Vulnerability-Reporting.md).
+For questions or feature requests, open an [Issue](https://github.com/SyncMeIn/ReeveGo/issues). Please report security vulnerabilities privately as described in the [Security Policy](docs/en/05-Security/05.2-Security-Policy-and-Vulnerability-Reporting.md).
