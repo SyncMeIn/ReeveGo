@@ -1,10 +1,12 @@
 # Security Policy
 
-Reeve-Go 定位为高敏感度的 AI 运维安全控制面，我们高度重视二进制分发完整性与漏洞响应。
+**Languages:** [简体中文](docs/zh-CN/05-安全/05.2-安全漏洞报告.md) | English | [日本語](docs/ja/05-安全/05.2-脆弱性報告とダウンロード検証.md) | [Français](docs/fr/05-安全/05.2-Signalement-de-vulnerabilite-et-verification-des-telechargements.md) | [Deutsch](docs/de/05-安全/05.2-Sicherheitsrichtlinie-und-Schwachstellenmeldung.md)
 
-## 验证下载产物完整性
+Reeve-Go is a high-sensitivity AI operations security control plane. We take binary distribution integrity and vulnerability response seriously.
 
-每次官方发布的 [GitHub Release](https://github.com/SyncMeIn/ReeveGo/releases) 均附带 `sha256sums.txt`。部署前强烈建议核验校验和：
+## Verify downloaded artifacts
+
+Every official [GitHub Release](https://github.com/SyncMeIn/ReeveGo/releases) includes `sha256sums.txt`. We strongly recommend verifying checksums before deployment:
 
 ```bash
 # Linux / macOS
@@ -16,19 +18,19 @@ sha256sum -c sha256sums.txt --ignore-missing
 Get-FileHash .\reeve-go-windows-amd64.exe -Algorithm SHA256
 ```
 
-## 安全红线承诺
+## Security commitments
 
-1. **零凭据入模型**：服务器真实 IP、端口、用户名、密码与私钥永不通过 MCP 暴露给 AI 客户端。
-2. **本地主密码不出本机**：主密码与派生密钥仅驻留受保护内存，锁定即清零，绝不写入配置文件或日志。
-3. **无密码代输 sudo**：Reeve-Go 永不替 AI 命令自动注入 sudo 密码；仅支持管理员显式批准的一次性审批或经 `visudo -cf` 校验的最小化 `/etc/sudoers.d/` 规则。
-4. **防篡改审计**：所有放行、拦截、审批与管理操作均以 HMAC-SHA256 链式落盘并支持离线验链。
+1. **No credentials in the model:** Real server IP addresses, ports, usernames, passwords, and private keys are never exposed to AI clients through MCP.
+2. **The local master password stays local:** The master password and derived keys remain only in protected memory, are cleared when the vault locks, and are never written to configuration files or logs.
+3. **No automatic sudo password entry:** Reeve-Go never injects a sudo password into AI commands. It supports only an explicitly approved one-time operation or a minimal `/etc/sudoers.d/` rule validated with `visudo -cf`.
+4. **Tamper-evident audit:** Approvals, blocks, reviews, and administrative operations are persisted in an HMAC-SHA256 chained log that supports offline verification.
 
-## 报告安全漏洞
+## Report a vulnerability
 
-如发现任何安全漏洞（绕过策略拦截、权限越权、凭据泄露、XSS/CSRF/SSRF 等），**请勿在公开 Issue 中直接披露利用细节**，请通过 GitHub **Security Advisories（Private vulnerability reporting）** 提交报告，并尽量附带：
+If you discover a security issue (policy bypass, privilege escalation, credential exposure, XSS/CSRF/SSRF, etc.), **do not publish exploit details in a public Issue**. Submit a report through GitHub **Security Advisories (Private vulnerability reporting)** and, if possible, include:
 
-- 受影响版本（执行 `reeve-go --version` 获取）与运行模式（`ui` / `server`）
-- 复现步骤或最小 PoC
-- 潜在影响评估
+- The affected version (run `reeve-go --version`) and operating mode (`ui` / `server`)
+- Reproduction steps or a minimal PoC
+- An assessment of potential impact
 
-我们将在收到报告后尽快确认并发布修复版本。
+We will acknowledge reports as soon as possible and release a fix when ready.

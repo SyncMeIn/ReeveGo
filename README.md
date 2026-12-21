@@ -2,6 +2,8 @@
 
 # Reeve-Go
 
+**语言:** 简体中文 | [English](README.en.md) | [日本語](README.ja.md) | [Français](README.fr.md) | [Deutsch](README.de.md)
+
 **让 AI 安全运维你的服务器，而不交出任何凭据与底线。**
 
 Reeve-Go 是一个面向 AI Coding Agent（Claude Code、Cursor、Codex、Devin 等）的 **零依赖、单二进制 AI 安全运维控制面与局域网堡垒机**。它位于 AI 客户端与真实 SSH 服务器之间，确保大模型**永远看不到服务器 IP、密码或私钥**，所有高危操作必须经过人类审批，所有输出自动脱敏，所有操作写入不可篡改的加密审计链。
@@ -91,7 +93,7 @@ sha256sum -c sha256sums.txt --ignore-missing
   - [04.3 服务凭据与 SSH 密钥库（规划中）](docs/zh-CN/04-运维功能/04.3-服务凭据与密钥库路线图.md)
 - **05 安全**
   - [05.1 安全架构白皮书](docs/zh-CN/05-安全/05.1-安全架构白皮书.md)
-- [安全漏洞披露与校验说明](SECURITY.md)
+  - [05.2 安全漏洞披露与下载校验](docs/zh-CN/05-安全/05.2-安全漏洞报告.md)
 - **06 参考**
   - [06.1 常见问题与排障（FAQ）](docs/zh-CN/06-参考/06.1-常见问题与排障.md)
 
