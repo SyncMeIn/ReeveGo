@@ -41,6 +41,7 @@ TMP_DIR=""
 
 # 采集到的配置项（支持 --non-interactive 通过环境变量覆盖）
 INSTALL_DIR="${REEVEGO_INSTALL_DIR:-/opt/reeve-go}"
+INSTALL_BIN=""
 DATA_DIR="${REEVEGO_DATA_DIR:-/var/lib/reeve-go}"
 DOMAIN="${REEVEGO_DOMAIN:-}"
 PORT="${REEVEGO_PORT:-8443}"
@@ -451,7 +452,7 @@ resolve_release_and_download() {
     if ! fetch_trusted_metadata "$MANIFEST_URL" "$mf_file" "manifest.json"; then
       die "无法从官方源或双镜像交叉验证获取 manifest.json（Fail-Closed）"
     fi
-    target_ver="$(grep -m1 -oE '"version"[[:space:]]*:[[:space:]]*"[^"]+"' "$mf_file" | sed -E 's/.*"([^"]+)"$/\1/')"
+    target_ver="$(grep -m1 -oE '"version"[[:space:]]*:[[:space:]]*"[^"]+"' "$mf_file" | sed -E 's/.*"([^"]+)"$/\1/' || true)"
     [[ -n "$target_ver" ]] || die "manifest.json 中未解析到有效版本号"
     ok "检测到最新版本: ${target_ver}"
   else
@@ -897,11 +898,14 @@ start_and_verify_service() {
 detect_existing_paths() {
   if [[ -f "$SERVICE_FILE" ]]; then
     local ex_bin ex_data ex_port ex_ext ex_email ex_dns ex_http ex_proxies
-    ex_bin="$(grep -oE 'ExecStart=[^ ]+' "$SERVICE_FILE" | head -n1 | cut -d= -f2)"
-    [[ -n "$ex_bin" ]] && INSTALL_DIR="$(dirname "$ex_bin")"
-    ex_data="$(grep -oE -- '--data-dir[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--data-dir[= ]+//')"
+    ex_bin="$(grep -oE 'ExecStart=[^ ]+' "$SERVICE_FILE" | head -n1 | cut -d= -f2 || true)"
+    if [[ -n "$ex_bin" ]]; then
+      INSTALL_BIN="$ex_bin"
+      INSTALL_DIR="$(dirname "$ex_bin")"
+    fi
+    ex_data="$(grep -oE -- '--data-dir[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--data-dir[= ]+//' || true)"
     [[ -n "$ex_data" ]] && DATA_DIR="$ex_data"
-    ex_ext="$(grep -oE -- '--external-url[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--external-url[= ]+//')"
+    ex_ext="$(grep -oE -- '--external-url[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--external-url[= ]+//' || true)"
     if [[ -n "$ex_ext" ]]; then
       local hostport="${ex_ext#https://}"
       hostport="${hostport#http://}"
@@ -913,7 +917,7 @@ detect_existing_paths() {
         PORT="443"
       fi
     fi
-    ex_port="$(grep -oE -- '--listen[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/.*:([0-9]+)$/\1/')"
+    ex_port="$(grep -oE -- '--listen[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/.*:([0-9]+)$/\1/' || true)"
     if [[ "$ex_port" =~ ^[0-9]+$ ]]; then
       PORT="$ex_port"
     fi
@@ -926,13 +930,13 @@ detect_existing_paths() {
     elif grep -q -- '--auto-tls' "$SERVICE_FILE"; then
       TLS_MODE="1"
     fi
-    ex_email="$(grep -oE -- '--acme-email[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--acme-email[= ]+//')"
+    ex_email="$(grep -oE -- '--acme-email[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--acme-email[= ]+//' || true)"
     [[ -n "$ex_email" ]] && ACME_EMAIL="$ex_email"
-    ex_dns="$(grep -oE -- '--acme-dns[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--acme-dns[= ]+//')"
+    ex_dns="$(grep -oE -- '--acme-dns[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--acme-dns[= ]+//' || true)"
     [[ -n "$ex_dns" ]] && ACME_DNS="$ex_dns"
-    ex_http="$(grep -oE -- '--acme-http-addr[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--acme-http-addr[= ]+//')"
+    ex_http="$(grep -oE -- '--acme-http-addr[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--acme-http-addr[= ]+//' || true)"
     [[ -n "$ex_http" ]] && ACME_HTTP_ADDR="$ex_http"
-    ex_proxies="$(grep -oE -- '--trusted-proxies[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--trusted-proxies[= ]+//')"
+    ex_proxies="$(grep -oE -- '--trusted-proxies[= ]+[^ \\]+' "$SERVICE_FILE" | head -n1 | sed -E 's/^--trusted-proxies[= ]+//' || true)"
     [[ -n "$ex_proxies" ]] && TRUSTED_PROXIES="$ex_proxies"
     if grep -q 'LoadCredentialEncrypted=vault\.pepper' "$SERVICE_FILE"; then
       PEPPER_MODE="systemd-creds"
@@ -947,13 +951,14 @@ detect_existing_paths() {
 do_upgrade() {
   detect_existing_paths
   validate_safe_dir "程序安装目录" "$INSTALL_DIR" || die "检测到异常程序目录: ${INSTALL_DIR}"
-  section "原地升级 Reeve-Go (${INSTALL_DIR}/reeve-go)"
-  resolve_release_and_download "${INSTALL_DIR}/reeve-go"
+  local target_bin="${INSTALL_BIN:-${INSTALL_DIR}/reeve-go}"
+  section "原地升级 Reeve-Go (${target_bin})"
+  resolve_release_and_download "$target_bin"
   if id -u reevego >/dev/null 2>&1; then
     local owner
     owner="$(stat -c '%U' "$INSTALL_DIR" 2>/dev/null || echo root)"
     if [[ "$owner" == "reevego" ]]; then
-      chown reevego:reevego "${INSTALL_DIR}/reeve-go"
+      chown reevego:reevego "$target_bin"
     fi
   fi
   if [[ -f "$SERVICE_FILE" ]]; then
